@@ -31,7 +31,13 @@ From Spotify integration and synchronised lyrics to animated wallpapers, draggab
 - Under redirect links, use the template in the spotify island and paste it in redirect link.
 - Add and save the changes.
 - Copy and paste the client id into the island and spotify is now connected to the extension
-  
+
+## How to intergrate Google Calender(Free)
+
+- Go to Google Calender and tap the settings icon.
+- Choose the calender you want to link in the left sidebar.
+- Scroll all the way down and copy the secret iCal address and paste it in the calendre widget.
+
 ## Privacy
 
 Chromify's source code is publicly available for inspection. Third-party integrations may communicate with their respective services.
