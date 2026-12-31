@@ -11,6 +11,7 @@ From Spotify integration and synchronised lyrics to animated wallpapers, draggab
 ## Features
 
 - **Custom Wallpapers:** Flowers, gradients, line art, subtle and cinematic animations.
+- **Windowed Mode:** Full screen mode to show full wallpaper.
 - **Spotify Integration:** Music playback, dynamic album artwork, synchronised lyrics, queue and mini-player.
 - **Customisable Widgets:** Add, remove, drag, resize and rearrange widgets.
 - **Productivity Tools:** Pomodoro timer, to-do list, sticky notes and reminders.
