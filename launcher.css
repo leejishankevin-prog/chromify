@@ -1,0 +1,5 @@
+/* temporary centred search bar; overrides the saved position without changing it */
+body.summoned #center{z-index:25}
+#sw.summon{translate:none!important;scale:1!important;pointer-events:auto}
+#sw.summon.floating{display:block!important;position:fixed!important;left:0;right:0;top:calc(50% - 50px)!important;margin:0 auto!important;width:min(520px,90vw)!important}
+#sw.summon .ctl{display:none}

@@ -1,0 +1,26 @@
+#wp{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#wpimg{position:absolute;inset:0;background:center/cover}
+#wplight{position:absolute;inset:-30%;opacity:0}
+.live #wpimg{inset:-5%;will-change:transform}
+.live #wplight{will-change:transform,opacity}
+/* strength: subtle by default, --k scales up for cinematic */
+#wp{--k:1}#wp.cinematic{--k:2}
+.live.flowers #wpimg{animation:zoom 26s ease-in-out infinite alternate,drift 41s ease-in-out infinite alternate}
+.live.flowers #wplight{background:radial-gradient(circle at 40% 35%,#fff4d633,#0000 55%);animation:glow 19s ease-in-out infinite alternate}
+.live.lines #wpimg{animation:drift 34s ease-in-out infinite alternate,fade 17s ease-in-out infinite alternate}
+/* this movement is about 1px a second, so 6 updates a second looks the same as 60 */
+.live.lines.subtle #wpimg{animation-timing-function:steps(204),steps(102)}
+@keyframes zoom{to{scale:calc(1 + .03*var(--k))}}
+@keyframes drift{from{translate:calc(-.7%*var(--k)) 0}to{translate:calc(.7%*var(--k)) 0}}
+@keyframes glow{from{opacity:0}to{opacity:calc(.4*var(--k))}}
+@keyframes fade{from{opacity:1}to{opacity:calc(1 - .07*var(--k))}}
+.paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){#wp *{animation:none!important}}
+#fx{position:absolute;inset:0}
+#wp[data-fx=lines] #wpimg,#wp[data-fx=lines] #wplight{display:none}
+.col{position:absolute;top:-20px;bottom:-20px;overflow:hidden;animation:wave 12s steps(9) infinite;will-change:transform}
+.art{position:absolute;top:20px;bottom:20px;width:100vw;background:center/cover}
+#wp.idle *{animation-play-state:paused!important}
+.paused *::after{animation-play-state:paused!important}
+
+#wp canvas{position:absolute;inset:0;width:100%;height:100%}

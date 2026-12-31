@@ -1,0 +1,35 @@
+#aichat{position:fixed;z-index:30;width:min(340px,calc(100vw - 16px));height:min(440px,calc(100vh - 16px));display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box;border-radius:22px;color:#fff;text-align:left;font:500 13px/1.45 Quicksand,system-ui,sans-serif;
+  background:linear-gradient(160deg,#ffffff33,#ffffff0d),#1c1014d9;border:1px solid #ffffff55;backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 1px #ffffff88,0 14px 36px #0007}
+#aichat[hidden],#aichat [hidden]{display:none}
+#aichat button{font:inherit;color:#fff;padding:5px 10px}
+#aichat header{display:flex;align-items:center;gap:6px}#aichat header b{flex:1;font-size:14px}
+#ailog{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+#ailog>div{max-width:88%;padding:7px 11px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;flex:none}
+#ailog .model{align-self:flex-start;background:#ffffff1f}#ailog .user{align-self:flex-end;background:#8c111899}
+#ailog .note{align-self:center;border:1px solid #ffffff44;text-align:center}
+#ailog .wait::after{content:"…"}
+#aiset{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px}#aiset label{display:grid;gap:4px}#aiset div{display:flex;gap:6px}
+#aichat input,#aichat textarea{font:inherit;color:#fff;background:#0006;border:1px solid #ffffff44;border-radius:14px;padding:7px 11px;min-width:0}
+#aichat footer{display:flex;align-items:flex-end;gap:6px}#aiin{flex:1;resize:none}
+/* pet reactions: small movements of the existing drawing, nothing redrawn */
+#pet.ai-thinking #petface{animation:aithink 1.4s ease-in-out infinite}
+#pet.ai-talking #petface{animation:aitalk .5s ease-in-out infinite}
+@keyframes aithink{50%{rotate:-7deg;translate:0 -3px}}
+@keyframes aitalk{50%{scale:1.05 .95}}
+@media (prefers-reduced-motion:reduce){#pet.ai-thinking #petface,#pet.ai-talking #petface{animation:none}}
+
+/* grounded answers */
+#aiset label.row{display:flex;align-items:center;gap:8px}
+#ailog>div.sources{align-self:stretch;max-width:100%;display:flex;flex-wrap:wrap;gap:5px;padding:0;white-space:normal}
+.sources small{width:100%;opacity:.7}.sources>span{display:block;width:100%}
+.sources>a{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:3px 9px;border-radius:99px;background:#ffffff1a;color:#fff;font-size:12px;text-decoration:none}.sources>a:hover{background:#ffffff33}
+
+/* sizes are set from ai.js so the window always fits */
+#aichat{left:0;top:0;overflow:hidden}
+#aichat header{flex:none;gap:3px}#aichat header button{padding:4px 7px}#aichat header b{white-space:nowrap;overflow:hidden}
+#aichat footer{flex:none}
+#aipanel{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px}#aipanel>*{flex:none}
+#aipanel .item{display:flex;align-items:center;gap:5px}#aipanel .item>button:first-child{flex:1;min-width:0;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#aipanel .item input{flex:1}#aipanel .item small{width:62px;opacity:.7}#aipanel label.row{display:flex;gap:8px}#aipanel .tools{display:flex;flex-wrap:wrap;gap:5px}
+#ailog .note button{margin:2px}
+@media (prefers-reduced-motion:reduce){#aichat{transition:none!important}}

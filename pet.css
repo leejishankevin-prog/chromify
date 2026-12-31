@@ -1,0 +1,8 @@
+#petw{position:fixed;left:40px;bottom:90px;width:96px;height:96px;z-index:2}
+#pet{position:relative;width:96px;height:96px;transition:transform 0s linear}
+#petface{width:96px;height:96px;image-rendering:pixelated;cursor:pointer;display:block;filter:drop-shadow(0 4px 10px #0008)}
+#pet.hop #petface{animation:hop .35s ease-out}@keyframes hop{50%{translate:0 -10px}}
+#petkeys{position:absolute;top:100%;left:50%;translate:-50% 0;display:flex;flex-wrap:wrap;justify-content:center;width:180px;gap:4px;padding-top:2px;opacity:0;pointer-events:none;white-space:nowrap}
+#pet:hover #petkeys,#pet:focus-within #petkeys{opacity:1;pointer-events:auto}
+#petkeys button{padding:3px 8px;font-size:11px;background:#151517e6}
+#petface:hover{filter:drop-shadow(0 0 8px var(--glow,#ff2d3f))}

@@ -1,0 +1,29 @@
+.wid{transition-property:width,height,border-radius,padding,background!important}
+.w-off{display:none!important}
+#chips{position:fixed;inset:0;z-index:6;pointer-events:none}
+.frame{position:absolute;border:1.5px dashed #fffc;border-radius:22px}.frame.locked{border-style:solid;border-color:#ffd23f}
+.chip{position:absolute;display:flex;gap:3px;padding:2px;border-radius:99px;background:#3a0800e6;pointer-events:auto;white-space:nowrap}
+.chip button{padding:3px 8px;font-size:12px}.grip{cursor:grab;touch-action:none}.frame.locked+.chip .grip{cursor:not-allowed;opacity:.5}
+#plus,#wpanel{position:fixed;z-index:7;top:14px;right:14px;display:none}
+#plus{width:36px;height:36px;border-radius:99px;padding:0;background:#5a0c00aa;border:1px solid #ffffff55}
+#wpanel{top:58px;width:270px;padding:14px;border-radius:26px;background:#5a0c00ee;border:1px solid #ffffff55;flex-direction:column;gap:8px}
+#plus{display:block}.editing #wpanel:not([hidden]){display:flex}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.frame.quiet{border-color:#fff6}
+.size{position:absolute;width:24px;height:24px;padding:0;border-radius:99px;background:#3a0800e6;pointer-events:auto;cursor:nwse-resize;touch-action:none}
+#island,#dock{transform-origin:0 50%}#greet{transform-origin:50% 100%}#clock{transform-origin:50% 0}
+#dock.hold{width:min(620px,96vw);height:min(370px,70vh);border-radius:30px}#dock.hold #grip{display:none}#dock.hold #inside{display:grid}
+#cal.hold{width:340px;height:min(450px,80vh);border-radius:30px;overflow:auto;padding:16px}#cal.hold #calicon{display:none}#cal.hold #calbody{display:block}
+.wid{touch-action:none;user-select:none}.wid input,.wid textarea{user-select:text}.moving,.moving *{cursor:grabbing!important;user-select:none!important}
+.editing #greet,.editing #clock{pointer-events:auto;cursor:move}
+#island,#dock{transform-origin:0 0}#dock{transform-origin:0 100%}
+#island.wid,#dock.wid{scale:1;transition-property:width,height,border-radius,padding,background,scale!important}
+#island.wid:is(:hover,:focus-within,.hold),#dock.wid:is(:hover,:focus-within,.hold){scale:var(--k,1)}
+.ctl{position:absolute;width:20px;height:20px;padding:0!important;border-radius:99px!important;font-size:11px;line-height:20px;opacity:0;transition:opacity .2s;z-index:2;text-align:center!important}
+.ctl-del{top:8px;right:8px}.ctl-size{right:8px;bottom:8px;cursor:nwse-resize;touch-action:none}
+.wid:hover>.ctl,#sw:hover .ctl,.ctl:focus-visible{opacity:.85}
+.editing .ctl,.w-locked>.ctl,.w-locked .ctl{display:none}
+#search{position:relative;padding-right:64px!important}#search .ctl{top:50%;translate:0 -50%;bottom:auto}#search .ctl-del{right:12px}#search .ctl-size{right:38px}
+#island>.ctl-size,#dock>.ctl-size{display:none}#island:is(:hover,:focus-within,.hold)>.ctl-size,#dock:is(:hover,:focus-within,.hold)>.ctl-size{display:block}
+.editing #island>.ctl-size,.editing #dock>.ctl-size,#island.w-locked>.ctl-size,#dock.w-locked>.ctl-size{display:none}
+.size.front{z-index:2}

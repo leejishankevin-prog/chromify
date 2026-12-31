@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>New tab</title><script src="boot.js"></script><link rel="stylesheet" href="pet.css"><link rel="stylesheet" href="ai.css"><link rel="icon" href="icon32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Quicksand:wght@500;700&display=swap">
+<style>
+@font-face{font-family:Gondens;src:url(gondens.otf),url(gondens.ttf)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;overflow:hidden;color:#fff;font:500 14px Quicksand,system-ui,sans-serif;background:var(--wallcolor,#000)}html.booting::after{content:"";position:fixed;inset:0;z-index:2147483647;background:var(--wallcolor,#000)}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;border:0;background:#ffffff1c;border-radius:12px;padding:8px 12px}button{cursor:pointer}:focus-visible{outline:2px solid #fff}
+#center{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;padding-bottom:60px;text-align:center;pointer-events:none;font-family:Gondens,Oswald,sans-serif}
+#greet{font-size:34px;opacity:0;animation:greet 5s ease forwards}
+@keyframes greet{15%,80%{opacity:1}}
+#clock{font-size:104px;line-height:1.1;font-variant-numeric:tabular-nums}
+#island,#dock{position:fixed;left:50%;transform:translateX(-50%);overflow:hidden;background:#140a08ee;border:1px solid #ffffff22;box-shadow:0 16px 40px #3a000066;transition:.4s cubic-bezier(.3,1.25,.4,1)}
+#island{top:12px;width:250px;height:40px;border-radius:24px;padding:9px 18px}
+#island:hover,#island:focus-within{width:390px;height:222px;border-radius:36px;padding:18px 22px}
+#pill{display:flex;gap:10px;height:20px;white-space:nowrap;overflow:hidden}#dot{color:#1ed760}
+#setup{display:grid;gap:8px;margin-top:16px}
+#now{display:flex;gap:14px;margin:14px 0;align-items:center}#art{width:76px;height:76px;border-radius:18px;box-shadow:0 8px 24px #0009}
+#song{font-weight:700;font-size:17px}#artist{opacity:.65}
+progress{width:100%;height:4px;appearance:none}progress::-webkit-progress-bar{background:#fff2;border-radius:9px}progress::-webkit-progress-value{background:linear-gradient(90deg,#ff8a00,#ff3d00);border-radius:9px}
+#controls{display:flex;justify-content:center;gap:18px;margin-top:8px}#controls button{width:40px;height:40px;border-radius:50%;padding:0}#controls #play{background:#fff;color:#140a08}
+#dock{bottom:14px;width:64px;height:30px;border-radius:20px;background:#140a0855}
+#dock:hover,#dock:focus-within{width:min(620px,96vw);height:290px;border-radius:30px;background:#140a08e0}
+#grip{text-align:center;line-height:24px;letter-spacing:4px;font-size:20px}
+#dock:hover #grip,#dock:focus-within #grip{display:none}
+#inside{display:none;grid-template-columns:1fr 1fr;gap:18px;padding:20px;height:100%}
+#dock:hover #inside,#dock:focus-within #inside{display:grid}
+#todo{display:flex;flex-direction:column;gap:8px;min-height:0;border-right:1px solid #fff2;padding-right:18px}
+#list{overflow:auto;margin:0;padding:0;list-style:none}#list li{display:flex;gap:8px;padding:5px 0;align-items:center}#list span{flex:1;overflow-wrap:anywhere}#list .done span{opacity:.45;text-decoration:line-through}#list button{padding:2px 8px}
+#apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:center}
+.app{display:grid;justify-items:center;gap:6px;padding:14px 2px;border-radius:18px;background:#ffffff12;font-size:12px}.app:hover{background:linear-gradient(135deg,#ff8a00,#e51b00);transform:translateY(-3px)}
+.app svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#timer{grid-column:1/-1;display:flex;gap:6px;align-items:center;justify-content:center}#mins{width:64px}#left{font-size:18px;min-width:56px}
+#search{pointer-events:auto;display:flex;align-items:center;gap:10px;margin-top:22px;width:min(520px,90vw);padding:6px 20px;border-radius:99px;background:linear-gradient(160deg,#ffffff40,#ffffff14);backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff55;box-shadow:inset 0 1px 1px #ffffffaa,inset 0 -1px 1px #ffffff33,0 12px 32px #7a100055}
+#search svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
+#q{box-shadow:none!important;flex:1;background:none;outline:0;font-size:17px}#q::placeholder{color:#ffffffcc}#search:focus-within{border-color:#fff}
+#greet{min-height:108px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+#greet.info{animation:appear .8s ease forwards;font-size:28px}@keyframes appear{to{opacity:1}}
+#greet small{font:500 14px Quicksand,system-ui,sans-serif;line-height:1.7}
+#cal{position:fixed;top:auto;left:auto;right:14px;bottom:14px;width:52px;height:52px;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,#ffffff40,#ffffff14);backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff55;box-shadow:inset 0 1px 1px #ffffffaa,0 12px 32px #3a000066;transition:.4s cubic-bezier(.3,1.25,.4,1)}
+#cal:hover,#cal:focus-within{width:340px;height:min(450px,80vh);border-radius:30px;background:linear-gradient(160deg,#7a1000aa,#3a0500bb);overflow:auto;padding:16px}
+#calicon{display:grid;place-content:center;height:50px;font-size:22px}#calbody{display:none}
+#cal:hover #calicon,#cal:focus-within #calicon{display:none}#cal:hover #calbody,#cal:focus-within #calbody{display:block}
+#mhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin:10px 0;row-gap:2px}
+#grid span{line-height:30px;border-radius:10px}#grid .today{background:#fff;color:#b11500}#grid .has{box-shadow:inset 0 -3px #ffb000}
+#events{margin:8px 0;padding:0;list-style:none}#events li{padding:6px 10px;margin-bottom:5px;border-radius:12px;background:#ffffff1c}
+#gsetup{display:grid;gap:6px}
+#island,#dock,#cal,#search,#sugg,#corner button,#drawer{background:linear-gradient(160deg,#ffffff3d,#ffffff12),#5a0c0055!important;backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff55;box-shadow:inset 0 1px 1px #ffffffaa,inset 0 -1px 1px #ffffff33,0 12px 32px #5a000055}
+button,input,.app,#events li{box-shadow:inset 0 1px 1px #ffffff55}
+#island,#dock,#cal,#corner{z-index:2}#center:has(#sugg:not([hidden])){z-index:3}#center{z-index:1}
+#corner{position:fixed;top:14px;left:14px;display:grid;gap:10px;justify-items:start}#corner button,#drawer{border-radius:99px;display:flex;gap:8px;align-items:center}
+#mode i{width:30px;height:18px;border-radius:9px;background:#0005 radial-gradient(circle at 9px 9px,#fff 7px,#0000 8px)}#mode[aria-checked=true] i{background:#34c759 radial-gradient(circle at 21px 9px,#fff 7px,#0000 8px)}
+#sw{position:relative;pointer-events:auto}#sugg{position:absolute;left:0;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;border-radius:22px;text-align:left;font:500 15px Quicksand,system-ui,sans-serif;background-color:#8a1800ee!important}
+#sugg li{padding:7px 14px;border-radius:14px;cursor:pointer}#sugg li:hover,#sugg li.on{background:#ffffff30}
+.tile{position:relative;display:grid}.tile .x{position:absolute;top:2px;right:2px;padding:0 6px;border-radius:99px;opacity:0}.tile:hover .x,.x:focus{opacity:1}.app img{width:28px;height:28px}
+#apps{max-height:220px;overflow:auto;padding-top:4px}#newlink{display:grid;gap:6px;margin-top:8px}
+#pomo{pointer-events:auto}#ring{position:relative;width:min(290px,42vh);aspect-ratio:1;margin:auto}#ring svg{transform:rotate(-90deg)}#ring circle{fill:none;stroke:#ffffff33;stroke-width:6}#ring #arc{stroke-linecap:round;stroke-dasharray:100}
+#ptime{position:absolute;inset:0;display:grid;place-content:center;font-size:72px}#pbar{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px;font:500 14px Quicksand,sans-serif}#pmins{width:70px}
+.pomo #greet{display:none}.pomo #center{padding-bottom:0}
+.pomo #clock{position:fixed;right:82px;bottom:20px;font-size:34px}
+.pomo #dock{left:14px;transform:none;width:min(390px,30vw);min-width:330px;height:290px;border-radius:30px}.pomo #grip{display:none}.pomo #inside{display:grid;grid-template-columns:2fr 3fr;gap:10px;padding:14px}.pomo #todo{padding-right:10px}.pomo #apps{gap:6px}
+#controls{gap:36px;align-items:center}#controls button,#controls #play{background:none;box-shadow:none;color:#fff;width:40px;height:40px;transition:.2s}#controls button:hover{transform:scale(1.18)}
+#controls svg{width:28px;height:28px;fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}#controls #play svg{width:36px;height:36px}
+.i-pause,#play.playing .i-play{display:none}#play.playing .i-pause{display:inline}
+#greet,#greet *,#clock{background:linear-gradient(175deg,#fff 0%,#ffffffcc 30%,#ffffff70 55%,#ffffffe6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #ffffffaa}
+#greet,#clock{filter:drop-shadow(0 4px 10px #7a100088)}#greet *{filter:none}
+#clock{font-size:116px;transform:scaleY(1.35);margin:20px 0 24px}.pomo #clock{transform:scaleY(1.3);margin:0;font-size:36px}
+#dock:hover,#dock:focus-within,.pomo #dock{height:min(370px,70vh)}#inside{grid-template-rows:minmax(0,1fr)}#inside>div{min-height:0}#inside>div:last-child{overflow:auto}#apps{max-height:none;align-content:start}
+.pomo #dock{width:440px;min-width:0;max-width:29vw}.pomo #inside{grid-template-columns:3fr 2fr}.pomo #apps{grid-template-columns:1fr 1fr}.pomo #task{font-size:13px}
+#corner{grid-auto-flow:column;align-items:center}#burger{font-size:18px}
+#drawer button{text-align:left}
+#greet,#greet *,#clock{background-image:linear-gradient(175deg,#ffffffd9 0%,#ffffff8c 30%,#ffffff38 55%,#ffffff99 100%);-webkit-text-stroke:1px #ffffffb0}
+#greet,#clock{filter:drop-shadow(0 3px 8px #7a100066)}
+#clock{transform:scaleY(1.6);margin:36px 0 40px}#clock .sec{font-size:.65em;background:none}
+#greet small{font-size:18px;font-weight:700}
+.pomo #clock{margin:0}
+#clock{font-size:144px}#clock .sec{font-size:.52em}#clock .ap{font-size:.32em;background:none}.pomo #clock{font-size:40px}
+#seek{position:relative;touch-action:none}#seek::before{content:"";position:absolute;inset:-8px 0}
+#seek.can{cursor:pointer}#knob{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .2s}
+#seek.can:hover #knob,#seek.drag #knob{opacity:1}
+#island.hold{width:390px;height:222px;border-radius:36px;padding:18px 22px}
+/* the clock is stretched downwards from its top, by .66em, so leave that much room below it */
+#clock{font-size:min(144px,19vh);margin:4px 0 calc(.66em + 8px)}
+</style><link rel="stylesheet" href="anim.css"><link rel="stylesheet" href="clock.css"><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="widgets.css"><link rel="stylesheet" href="taskbar.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap"><link rel="stylesheet" href="spot.css"><link rel="stylesheet" href="settings.css"><link rel="stylesheet" href="launcher.css">
+<div id="corner"><button id="mode" role="switch" aria-checked="false" aria-label="Windowed mode" title="Windowed mode: switch between full screen and a window"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></button><input id="file" type="file" accept="image/*" hidden></div>
+<nav id="drawer" role="dialog" aria-label="Settings" inert><header><b>Settings</b><button id="sclose" type="button" aria-label="Close settings">×</button></header><div id="sbody"><section><small>Pomodoro</small><div class="group"><button id="pbtn">🍅 Pomodoro</button></div></section><section><small>Wallpaper</small><div class="group"><button id="edit">✎ Edit wallpaper</button><button id="wreset" hidden>Reset wallpaper</button><button id="amaster" role="switch">Wallpaper animation: On</button><button id="alevel">Motion: Subtle</button><button id="atype" title="Press to correct the detected style">Style</button></div></section><section><small>Clock</small><div class="group"><button id="h24" role="switch" aria-checked="false">24-hour clock: Off</button><button id="cbtn">🕒 Clock style</button></div></section><button id="seditlayout" type="button"><svg viewBox="0 0 24 24"><path d="M21.17 6.81a2.82 2.82 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"/></svg>Edit Layout</button></div></nav><button id="homeset" class="app set" type="button" title="Settings" aria-label="Settings"></button><section id="cpanel" aria-label="Clock style" inert><b>Clock style</b><div id="cprev">12:45</div><div id="cstyles"></div><small id="fontnote"></small><label>Size<input id="csize" type="range" min="70" max="130"></label><label>Weight<input id="cweight" type="range" step="50"></label><label>Spacing<input id="cspace" type="range" min="-4" max="16"></label><button id="capply">Apply</button><button id="creset">Reset to default</button><button id="cclose">Close</button></section>
+<div id="center"><div id="greet"></div><div id="pomo" hidden><div id="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><circle id="arc" cx="50" cy="50" r="45" pathLength="100"/></svg><div id="ptime"></div></div>
+<div id="pbar"><input id="pmins" type="number" min="1" max="180" value="25" aria-label="Minutes"><span>min · <span id="phase">Work</span></span><button id="pgo">Start</button><button id="preset">Reset</button></div></div><div id="clock"></div><div id="sw"><form id="search" action="https://www.google.com/search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg><input id="q" name="q" placeholder="Search Google" aria-label="Search Google" autocomplete="off" autofocus><button id="qimg" type="button" aria-label="Search by image" title="Search by image"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m5 19 9-8 7 6"/></svg></button></form><form id="lens" method="post" enctype="multipart/form-data" hidden><input id="lfile" name="encoded_image" type="file" accept="image/jpeg,image/png,image/webp" hidden><img id="lthumb" alt="Selected image"><div><span id="limgname" role="status"></span><div><button id="lgo">Search with Google Lens</button><button id="lswap" type="button">Replace</button><button id="lx" type="button">Remove</button></div><a href="https://images.google.com/">Not working? Upload on Google Images (camera icon)</a></div></form><ul id="sugg" hidden></ul></div></div>
+<div id="island" tabindex="0">
+ <div id="pill"><span id="dot">●</span><span id="mini">Hover to connect Spotify</span></div>
+ <div id="setup"><input id="cid" placeholder="Spotify Client ID"><button id="connect">Connect Spotify</button><small id="uri" style="user-select:all;font-size:10px"></small></div>
+ <div id="player" hidden>
+  <div id="now"><img id="art" alt=""><div><div id="song"></div><div id="artist"></div></div></div>
+  <div id="seek"><progress id="prog" value="0" max="1"></progress><i id="knob"></i></div>
+  <div id="controls"><button id="prev" aria-label="Previous"><svg class="" viewBox="0 0 24 24"><path d="M11 6v12l-8.5-6zM21 6v12l-8.5-6z"/></svg></button><button id="play" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button id="next" aria-label="Next"><svg class="" viewBox="0 0 24 24"><path d="M3 6v12l8.5-6zM13 6v12l8.5-6z"/></svg></button></div>
+ </div>
+</div>
+<div id="dock" tabindex="0" aria-label="Apps and to-do list">
+ <button id="barsw" role="switch" aria-checked="false"><i></i>Taskbar</button>
+ <div id="grip">•••</div>
+ <div id="inside">
+  <div id="todo"><b>To-do</b><form id="add"><input id="task" placeholder="Add a task, press Enter" style="width:100%"></form><ul id="list"></ul></div>
+  <div><div id="apps"></div><form id="newlink" hidden><input id="lname" placeholder="Shortcut name" required><input id="lurl" placeholder="URL" required><button>Add</button></form><div id="timer" hidden><input id="mins" type="number" min="1" value="25" aria-label="Minutes"><span id="left"></span><button id="go">Start</button><button id="stop">Reset</button></div></div>
+ </div>
+</div>
+<div id="cal" tabindex="0" aria-label="Calendar">
+ <div id="calicon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></div>
+ <div id="calbody">
+  <div id="mhead"><button id="back" aria-label="Previous month">‹</button><span id="month"></span><button id="fwd" aria-label="Next month">›</button></div>
+  <div id="grid"></div>
+  <div id="gsetup"><input id="gid" type="password" placeholder="Secret iCal address"><button id="gconnect">Connect Google Calendar</button><small id="guri" style="user-select:all;font-size:10px;overflow-wrap:anywhere"></small></div>
+  <ul id="events"></ul>
+ </div>
+</div>
+<section id="wweather" class="card" aria-label="Weather">
+ <div id="wshow" hidden><div id="wtemp">…</div><small id="wtext"></small><small id="wcity"></small><button id="wchange">Change city</button></div>
+ <div><form id="wform"><input id="wq" placeholder="Your city" required><button>Set</button></form><small id="werr"></small></div><small style="opacity:.6;font-size:10px">Weather data: Open-Meteo</small>
+</section>
+<section id="wday" class="card" aria-label="Day progress"><b>Day <span id="daypct"></span></b><div class="track"><div id="dayfill"></div></div><small id="dayleft"></small></section>
+<section id="wmini" class="card" aria-label="Mini Pomodoro"><b id="mphase">Work</b> <span id="mtime"></span>
+<div class="track"><div id="mfill"></div></div><button id="mgo">Start</button> <button id="mreset">Reset</button>
+<div class="lengths">Work <input id="mwork" type="number" min="1" max="180"> Break <input id="mbrk" type="number" min="1" max="180"></div></section>
+<script src="fx.js"></script><script src="rain.js"></script><script src="anim.js"></script><script src="sptoken.js"></script><script src="newtab.js"></script><script src="clock.js"></script><script src="widgets.js"></script><script src="taskbar.js"></script><script src="pet.js"></script><script src="ai-memory.js"></script><script src="ai.js"></script><script src="layout.js"></script><script src="settings.js"></script><script src="launcher.js"></script><script src="notes.js"></script><script src="spot.js"></script></html>
