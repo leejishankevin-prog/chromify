@@ -1,0 +1,98 @@
+#barsw{position:absolute;top:8px;right:12px;display:none;align-items:center;gap:6px;padding:3px 10px;font-size:12px;z-index:3}
+#barsw i{width:28px;height:16px;border-radius:9px;background:#0006 radial-gradient(circle at 8px 8px,#fff 6px,#0000 7px)}
+#barsw[aria-checked=true] i{background:#34c759 radial-gradient(circle at 20px 8px,#fff 6px,#0000 7px)}
+#dock:is(:hover,:focus-within,.hold)>#barsw{display:flex}#dock:not(.bar):is(:hover,:focus-within,.hold)>#inside{padding-top:40px}
+/* taskbar: a small frosted-grey shelf that fits its icons; no live blur */
+#dock.bar.bar.wid{display:flex;justify-content:center;align-items:center;gap:8px;left:0;right:0;bottom:8px;margin:0 auto;transform:none!important;translate:none!important;scale:none!important;transition:none!important;width:max-content!important;max-width:calc(100% - 160px);min-width:0;height:48px!important;padding:0 7px;overflow:visible;border-radius:16px;border:1px solid #ffffff59!important;backdrop-filter:none!important;background:#a9b4c466!important;box-shadow:inset 0 1px 0 #ffffff4d,0 4px 14px #0003}
+#dock.bar.bar>#barsw{display:flex;position:static;flex:none;background:#ffffff1f;box-shadow:none;font-size:11px;color:#ecebe7}
+#dock.bar.bar>#grip,#dock.bar.bar #todo,#dock.bar.bar>.ctl-size{display:none}
+#dock.bar.bar>#inside{display:flex;padding:0;height:100%;min-width:0}
+#dock.bar.bar>#inside>div:last-child{min-width:0;overflow:visible}
+#dock.bar.bar #apps{display:flex;gap:6px;height:100%;max-height:none;padding:0;overflow-x:auto;overflow-y:hidden;align-items:center}
+#dock.bar.bar .tile{flex:none}
+#dock.bar.bar .app{display:grid;place-content:center;justify-items:center;width:36px;height:36px;padding:0;gap:0;font-size:0;border-radius:9px;color:#4a4d52;background:linear-gradient(#f1f1f2,#cfd0d3);box-shadow:0 1px 3px #0004;transform:none}
+#dock.bar.bar .app:hover{background:#fff}
+#dock.bar.bar .app svg{width:23px;height:23px;stroke-width:1.9}#dock.bar.bar .app img{width:23px;height:23px;filter:grayscale(1)}
+#dock.bar.bar .plus{margin-left:5px;color:#ecebe7;background:#ffffff26;box-shadow:none}#dock.bar.bar .plus:hover{background:#ffffff4d}
+#dock.bar.bar .plus::before{content:"+";font:500 22px/1 system-ui,sans-serif}
+#dock.bar.bar #newlink,#dock.bar.bar #timer{position:absolute;left:50%;translate:-50% 0;bottom:56px;width:260px;margin:0;padding:10px;border-radius:16px;background:#3a3d42f2;border:1px solid #ffffff44}
+#dock.bar.bar #timer{bottom:200px}
+body.pomo:has(#dock.bar:not(.w-off)) #clock{bottom:66px}
+
+/* whitish grey instead of orange */
+progress::-webkit-progress-value{background:#d8d6d2!important}
+#apps .app:hover{background:#d8d6d233}
+#barsw[aria-checked=true] i{background:#8e8f94 radial-gradient(circle at 20px 8px,#fff 6px,#0000 7px)}
+#dock.bar.bar .app:hover{background:#fff}
+#dock.bar.bar .tile .x{top:-3px;right:-3px;width:14px;height:14px;padding:0;font-size:11px;line-height:13px;border-radius:50%;background:#5c5f66;color:#fff;box-shadow:none}
+
+/* clear glass: neutral, with a small blur that only covers the bar itself */
+#dock.bar.bar.wid{backdrop-filter:blur(12px) saturate(140%)!important;-webkit-backdrop-filter:blur(12px) saturate(140%)!important;background:linear-gradient(180deg,#ffffff38,#ffffff12 45%,#ffffff0d 75%,#ffffff24)!important;border-color:#ffffff55!important;box-shadow:inset 0 1px 0 #ffffff80,inset 0 -1px 0 #ffffff26,0 6px 18px #0004}
+#dock.bar.bar .app{background:linear-gradient(180deg,#ffffffeb,#dcdcdecc)}
+#dock.bar.bar .app:hover{background:#fff}
+#dock.bar.bar .plus{background:linear-gradient(180deg,#ffffff33,#ffffff14)}
+
+/* search suggestions and the edit layout button: clear glass instead of the warm tint */
+#sugg,#plus{background:linear-gradient(180deg,#ffffff30,#ffffff10),#1c1c1e66!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff55!important;box-shadow:inset 0 1px 0 #ffffff70,0 8px 22px #0004!important}
+#sugg li:hover,#sugg li.on,#plus:hover{background:#d8d6d233!important}
+
+/* search-by-image button */
+#qimg{flex:none;display:grid;place-content:center;width:30px;height:30px;padding:0;border-radius:50%;background:none;box-shadow:none;opacity:.7;transition:background .2s,opacity .2s}
+#search #qimg svg{width:18px;height:18px}#qimg:hover,#qimg:focus-visible{opacity:1;background:#ffffff26}
+
+/* chosen image, shown under the search bar */
+#lens{position:absolute;left:0;right:0;top:100%;margin:6px 0 0;padding:12px;display:flex;gap:12px;border-radius:22px;text-align:left;font:500 13px Quicksand,system-ui,sans-serif;background:linear-gradient(180deg,#ffffff24,#ffffff0a),#1c1c1ecc;border:1px solid #ffffff55;backdrop-filter:blur(14px)}
+#lens[hidden],#lthumb[hidden]{display:none}#center:has(#lens:not([hidden])){z-index:3}#sw:has(#lens:not([hidden])) #sugg{display:none}
+#lthumb{width:76px;height:76px;object-fit:cover;border-radius:12px;flex:none}
+#lens>div{min-width:0;display:grid;gap:6px}#limgname{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#lens div div{display:flex;flex-wrap:wrap;gap:6px}#lens button{padding:5px 12px}#lens a{color:#ffffffcc;font-size:12px}
+/* recent searches: same glass as the suggestions, a little darker so text reads on bright wallpapers */
+#sugg.recent{overflow-y:auto;background:linear-gradient(180deg,#ffffff24,#ffffff0a),#1c1c1eaa!important;text-shadow:0 1px 3px #0009;animation:recent .15s ease-out}
+@keyframes recent{from{opacity:0;translate:0 -4px}}
+#sugg.recent li{display:flex;align-items:center;padding:0 4px}
+#sugg.recent button{display:flex;align-items:center;gap:10px;background:none;box-shadow:none;padding:3px 10px}
+#sugg.recent .go{flex:1;min-width:0;text-align:left}
+#sugg.recent span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#sugg.recent svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;opacity:.65}
+#sugg.recent .rm{opacity:.5}#sugg.recent .rm:hover,#sugg.recent .rm:focus-visible{opacity:1}
+#sugg.recent .clear{justify-content:flex-end;position:sticky;bottom:-6px;background:#262628f2!important}#sugg.recent .clear button{font-size:12px;opacity:.75}
+@media (prefers-reduced-motion:reduce){#sugg.recent{animation:none}}
+
+/* taskbar look: dark shelf, thin light outline, full-colour icons, thin separators */
+.app img.fav{display:none}
+#dock.bar.bar.wid{height:56px!important;padding:0 10px;gap:0;border-radius:14px;background:#151517d9!important;border:1px solid #ffffff73!important;box-shadow:0 6px 18px #0006!important}
+#dock.bar.bar #apps{gap:8px}
+#dock.bar.bar .app,#dock.bar.bar .app:hover{width:42px;height:42px;background:none;box-shadow:none;color:#e8e8ea;border-radius:10px}
+#dock.bar.bar .app:hover{background:#ffffff1f}
+#dock.bar.bar .app img,#dock.bar.bar .app img.fav{display:block;width:36px;height:36px;filter:none;border-radius:8px}
+#dock.bar.bar .app.fav-on svg,#dock.bar.bar a.app svg{display:none}
+#dock.bar.bar button.app:not(.plus){background:linear-gradient(#4a4a50,#232326)}
+#dock.bar.bar .plus{position:relative;margin-left:13px}
+#dock.bar.bar .plus::after{content:"";position:absolute;left:-11px;top:5px;bottom:5px;width:1px;background:#ffffff40}
+#dock.bar.bar>#barsw{margin-left:10px;padding:8px 2px 8px 12px;font-size:0;background:none;border-left:1px solid #ffffff40;border-radius:0}
+#dock.bar.bar #newlink,#dock.bar.bar #timer{bottom:66px}#dock.bar.bar #timer{bottom:210px}
+body.pomo:has(#dock.bar:not(.w-off)) #clock{bottom:74px}
+#dock.bar.bar>#barsw{order:2}
+
+/* glassier taskbar with rounder ends */
+#dock.bar.bar.wid{border-radius:26px;background:linear-gradient(180deg,#ffffff38,#ffffff0d 55%,#ffffff1a),#15151740!important;backdrop-filter:blur(20px) saturate(190%);box-shadow:inset 0 1px 1px #ffffffaa,inset 0 -1px 1px #ffffff40,0 8px 24px #0004!important}
+
+/* calendar button: a pill with its name; the opened calendar is unchanged */
+#cal{transform-origin:100% 100%}#cal:not(:hover,:focus-within,.hold){width:140px}
+#calicon{grid-auto-flow:column;align-items:center;gap:8px}#calicon span{font-size:15px}
+
+/* widget list in Edit Layout: same glass as the other panels */
+#wpanel{background:linear-gradient(160deg,#ffffff3d,#ffffff12),#5a0c0055;backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 1px #ffffffaa,0 12px 32px #5a000055;max-height:calc(100vh - 72px);overflow:auto}
+
+/* menu: grouped rows */
+#drawer{max-height:calc(100vh - 78px);overflow-y:auto}#drawer>*{flex:none}
+#drawer small{margin:6px 4px -2px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+#drawer .group{display:flex;flex-direction:column;border-radius:16px;background:#ffffff14;border:1px solid #ffffff26;overflow:hidden}
+#drawer button{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+#drawer button[hidden]{display:none}
+#drawer .group button{background:none;box-shadow:none;border-radius:0;padding:9px 12px}
+#drawer .group button+button{border-top:1px solid #ffffff1f}
+#drawer button:hover:not(:disabled){background:#ffffff26}#drawer button:disabled{opacity:.45}
+#drawer [role=switch]::after{content:"";flex:none;width:28px;height:16px;border-radius:99px;background:radial-gradient(circle at 8px 8px,#fff 5px,#0000 6px),#ffffff30}
+#drawer [aria-checked=true]::after{background:radial-gradient(circle at 20px 8px,#fff 5px,#0000 6px),#34c759}
+#drawer #cbtn::after,#drawer #pbtn::after{content:"›";opacity:.6}

@@ -1,0 +1,12 @@
+.card{position:fixed;z-index:1;width:230px;padding:12px 14px;border-radius:24px;background:linear-gradient(160deg,#ffffff3d,#ffffff12),#5a0c0055;backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff55;box-shadow:inset 0 1px 1px #ffffffaa,0 12px 32px #5a000055}
+#wweather{right:14px;top:64px}#wday{right:14px;top:200px}#wnote{left:14px;top:200px}.pomo #wnote{left:auto;right:14px;top:290px}
+#notetext{width:100%;height:130px;margin-top:8px;resize:none;border:0;border-radius:14px;padding:10px;background:#fff3a6;color:#3b2a00;font:500 14px Quicksand,system-ui,sans-serif}
+#wtemp{font-size:28px;font-weight:700}#wform{display:flex;gap:6px;margin-top:8px}#wq{width:100%}.card small{display:block}
+#wchange{font-size:11px;padding:2px 8px}
+.track{height:8px;margin:8px 0;border-radius:9px;background:#fff3;overflow:hidden}#dayfill{height:100%;background:linear-gradient(90deg,#ffd23f,#fff);transform-origin:left}
+#wweather{top:64px}#wmini{right:14px;top:300px}.pomo #wmini{display:none}#mtime{font-size:20px;font-weight:700}
+.note{left:14px;top:200px}.pomo .note{left:auto;right:14px;top:290px}
+.note header{display:flex;gap:6px;align-items:center}.note header b{flex:1}.note header button{padding:1px 9px}
+.note textarea{width:100%;height:130px;margin-top:8px;resize:none;border:0;border-radius:14px;padding:10px;background:#fff3a6;color:#3b2a00;font:500 14px Quicksand,system-ui,sans-serif}
+#mfill{height:100%;background:#ffd23f;transform-origin:left;transform:scaleX(0)}.lengths{margin-top:8px;font-size:12px}.lengths input{width:52px;padding:3px 6px}
+#apps .tile{touch-action:none;user-select:none}#apps .tile.lifted{opacity:.6;cursor:grabbing}#apps .tile.lifted .x{display:none}
