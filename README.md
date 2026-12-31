@@ -27,7 +27,7 @@ From Spotify integration and synchronised lyrics to animated wallpapers, draggab
 
 ## How to intergrate spotify**(requires spotify premium)
 
-- Go to spoitfy developer dashboard and create an app and fill in the nessasary blanks
+- Go to spotify developer dashboard and create an app and fill in the required blanks
 - Under redirect links, use the template in the spotify island and paste it in redirect link.
 - Add and save the changes.
 - Copy and paste the client id into the island and spotify is now connected to the extension
