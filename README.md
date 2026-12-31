@@ -42,3 +42,7 @@ Chromify is an independent personal project that continues to evolve through exp
 ---
 
 *Chromify is not affiliated with or endorsed by Google or Spotify.*
+
+preview:
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/94dcf959-b867-4212-819b-8470c640c08e" />
+
